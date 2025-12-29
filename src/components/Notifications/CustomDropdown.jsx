@@ -11,11 +11,11 @@ export default function CustomDropdown({ value, options, placeholder, onChange, 
         onClick={() => setOpen((o) => !o)}
         className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm text-secondary flex items-center justify-between cursor-pointer"
       >
-        <span className={value ? 'text-secondary' : 'text-slate-400'}>{value || placeholder}</span>
-        <ChevronDown className="w-4 h-4 text-slate-400" />
+        <span className='text-secondary'>{value || placeholder}</span>
+        <ChevronDown className="w-4 h-4 text-tertiary" />
       </div>
       {open && (
-        <div className="absolute z-40 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg overflow-hidden">
+        <div className="absolute z-40 w-full mt-1 overflow-hidden bg-white border rounded-lg shadow-lg border-slate-200">
           {options.map((opt) => (
             <div
               key={opt.value}
@@ -23,7 +23,7 @@ export default function CustomDropdown({ value, options, placeholder, onChange, 
                 onChange(opt.value);
                 setOpen(false);
               }}
-              className="px-3 py-2 text-sm text-secondary hover:bg-slate-100 cursor-pointer"
+              className="px-3 py-2 text-sm cursor-pointer text-secondary hover:bg-slate-100"
             >
               {opt.label}
             </div>

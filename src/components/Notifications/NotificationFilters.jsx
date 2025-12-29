@@ -13,7 +13,7 @@ export default function NotificationFilters({
   return (
     <div className="flex flex-col gap-3 p-4 mt-4 border rounded-lg sm:flex-row">
       <div className="relative flex-1">
-        <Search className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+        <Search className="absolute w-4 h-4 left-3 top-3 text-slate-400" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -27,15 +27,15 @@ export default function NotificationFilters({
         placeholder="All Notifications"
         options={FILTER_OPTIONS}
         onChange={setFilterCategory}
-        className="sm:w-44"
+        className="text-secondary sm:w-44"
       />
 
       <CustomDropdown
         value={sortOrder}
         placeholder="Newest"
         options={[
-          { label: 'Newest', value: 'newest' },
-          { label: 'Oldest', value: 'oldest' },
+          { label: 'Newest', value: 'Newest' },
+          { label: 'Oldest', value: 'Oldest' },
         ]}
         onChange={setSortOrder}
         className="sm:w-36"

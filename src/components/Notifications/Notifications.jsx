@@ -8,7 +8,7 @@ export default function Notifications({ items = [], onItemsChange }) {
   const [notifications, setNotifications] = useState(items);
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
-  const [sortOrder, setSortOrder] = useState('newest');
+  const [sortOrder, setSortOrder] = useState('Oldest');
   const [selectedIds, setSelectedIds] = useState([]);
 
   useEffect(() => setNotifications(items), [items]);
@@ -28,7 +28,7 @@ export default function Notifications({ items = [], onItemsChange }) {
     if (filterCategory === 'revoked') list = list.filter(n => n.type === 'error');
 
     return list.sort((a, b) =>
-      sortOrder === 'oldest'
+      sortOrder === 'Oldest'
         ? new Date(a.createdAt) - new Date(b.createdAt)
         : new Date(b.createdAt) - new Date(a.createdAt)
     );
@@ -41,7 +41,7 @@ export default function Notifications({ items = [], onItemsChange }) {
         subHeading="Stay updated on provider credentials and access requests"
       />
 
-      <div className="mt-6 rounded-xl border p-6 shadow-sm">
+      <div className="p-6 mt-6 border shadow-sm rounded-xl">
         <NotificationHeader
           onMarkAll={() => setNotifications(n => n.map(i => ({ ...i, status: 'read' })))}
           onClearAll={() => setNotifications([])}
@@ -56,7 +56,7 @@ export default function Notifications({ items = [], onItemsChange }) {
           setSortOrder={setSortOrder}
         />
 
-        <div className="mt-5 flex flex-col gap-3">
+        <div className="flex flex-col gap-3 mt-5">
           <NotificationList
             notifications={processed}
             selectedIds={selectedIds}

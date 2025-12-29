@@ -91,23 +91,23 @@ export default function SignUp() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen px-4 py-4">
+    <div className="flex items-center justify-center min-h-screen px-4 lg:py-6 ">
       <div className="flex flex-col w-full gap-6 lg:flex-row ">
         {/* Left Image */}
         <div className="w-full lg:w-[45%] rounded-[30px] overflow-hidden border bg-white">
           <img
             src="/doctors-img.svg"
             alt="Medical professionals"
-            className="w-full h-full object-cover max-h-[2040px]"
+            className="w-full h-full object-cover max-h-[2040px] hidden lg:block"
           />
         </div>
 
         {/* Right Form Card */}
-        <div className="w-full lg:w-[55%] bg-white  border shadow-sm rounded-[30px] flex items-stretch">
-          <div className="w-full p-4">
+        <div className="w-full lg:w-[55%] bg-white lg:border  rounded-[30px] flex items-stretch">
+          <div className="w-full lg:p-4 ">
             <div className="mb-6 text-center">
-              <h2 className="text-2xl font-semibold sm:text-3xl text-slate-800">Institution Registration</h2>
-              <p className="max-w-md mx-auto mt-2 text-sm text-gray-600 sm:text-base">
+              <h2 className="text-2xl font-semibold sm:text-3xl text-secondary">Institution Registration</h2>
+              <p className="max-w-md mx-auto mt-2 text-sm text-tertiary sm:text-base">
                 Register your institution to access the CrediSync credential verification platform.
               </p>
             </div>
@@ -126,7 +126,7 @@ export default function SignUp() {
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
                     errors.organizationName
                       ? 'border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:ring-blue-500'
+                      : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.organizationName && <p className="mt-1 text-xs text-red-500">{errors.organizationName}</p>}
@@ -140,10 +140,10 @@ export default function SignUp() {
                   value={formData.institutionType}
                   onChange={handleChange}
                   className={`w-full p-2.5 text-secondary border rounded-md bg-white focus:ring-2 focus:outline-none ${
-                    errors.institutionType ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.institutionType ? 'border-red-500 focus:ring-red-500' : 'border-gray-300  focus:ring-primary'
                   }`}
                 >
-                  <option value="">Select Institution Type</option>
+                  <option className='text-tertiary' value="">Select Institution Type</option>
                   <option value="hospital">Hospital</option>
                   <option value="clinic">Clinic</option>
                   <option value="university">Agency</option>
@@ -162,7 +162,7 @@ export default function SignUp() {
                   value={formData.ein}
                   onChange={handleChange}
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                    errors.ein ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.ein ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.ein && <p className="mt-1 text-xs text-red-500">{errors.ein}</p>}
@@ -178,7 +178,7 @@ export default function SignUp() {
                   value={formData.streetAddress}
                   onChange={handleChange}
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                    errors.streetAddress ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.streetAddress ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.streetAddress && <p className="mt-1 text-xs text-red-500">{errors.streetAddress}</p>}
@@ -194,7 +194,7 @@ export default function SignUp() {
                   value={formData.city}
                   onChange={handleChange}
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                    errors.city ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.city ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.city && <p className="mt-1 text-xs text-red-500">{errors.city}</p>}
@@ -211,7 +211,7 @@ export default function SignUp() {
                     value={formData.state}
                     onChange={handleChange}
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                      errors.state ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                      errors.state ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.state && <p className="mt-1 text-xs text-red-500">{errors.state}</p>}
@@ -225,7 +225,7 @@ export default function SignUp() {
                     value={formData.zip}
                     onChange={handleChange}
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                      errors.zip ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                      errors.zip ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.zip && <p className="mt-1 text-xs text-red-500">{errors.zip}</p>}
@@ -243,7 +243,7 @@ export default function SignUp() {
                     value={formData.firstName}
                     onChange={handleChange}
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                      errors.firstName ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                      errors.firstName ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.firstName && <p className="mt-1 text-xs text-red-500">{errors.firstName}</p>}
@@ -258,7 +258,7 @@ export default function SignUp() {
                     value={formData.lastName}
                     onChange={handleChange}
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                      errors.lastName ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                      errors.lastName ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.lastName && <p className="mt-1 text-xs text-red-500">{errors.lastName}</p>}
@@ -275,7 +275,7 @@ export default function SignUp() {
                   value={formData.email}
                   onChange={handleChange}
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                    errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
@@ -291,7 +291,7 @@ export default function SignUp() {
                   value={formData.phoneNumber}
                   onChange={handleChange}
                   className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                    errors.phoneNumber ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    errors.phoneNumber ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                   }`}
                 />
                 {errors.phoneNumber && <p className="mt-1 text-xs text-red-500">{errors.phoneNumber}</p>}
@@ -308,7 +308,7 @@ export default function SignUp() {
                     value={formData.password}
                     onChange={handleChange}
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
-                      errors.password ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                      errors.password ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.password && <p className="mt-1 text-xs text-red-500">{errors.password}</p>}
@@ -325,7 +325,7 @@ export default function SignUp() {
                     className={`w-full p-2.5 border rounded-md focus:ring-2 focus:outline-none ${
                       errors.confirmPassword
                         ? 'border-red-500 focus:ring-red-500'
-                        : 'border-gray-300 focus:ring-blue-500'
+                        : 'border-gray-300 focus:ring-primary'
                     }`}
                   />
                   {errors.confirmPassword && <p className="mt-1 text-xs text-red-500">{errors.confirmPassword}</p>}
@@ -345,7 +345,7 @@ export default function SignUp() {
                   I agree to the{' '}
                   <button
                     type="button"
-                    className="text-[#1f4fbf] underline underline-offset-[2px]"
+                    className="text-primary underline underline-offset-[2px]"
                     onClick={() => setShowTerms(true)}
                   >
                     Terms &amp; Conditions
@@ -353,7 +353,7 @@ export default function SignUp() {
                   and{' '}
                   <button
                     type="button"
-                    className="text-[#1f4fbf] underline underline-offset-[2px]"
+                    className="text-primary underline underline-offset-[2px]"
                     onClick={() => setShowPrivacy(true)}
                   >
                     Privacy Policy
@@ -384,7 +384,7 @@ export default function SignUp() {
               </button>
 
               {/* Login Link */}
-              <p className="text-sm font-medium text-center text-gray-600 sm:text-base">
+              <p className="text-sm font-medium text-center text-tertiary sm:text-base">
                 Already have an account?{' '}
                 <Link to={routePaths.LoginPage} className="font-semibold cursor-pointer text-primary hover:underline">
                   Log In

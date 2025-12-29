@@ -22,12 +22,12 @@ export default function LegalAndConsentInfo({ closeModal }) {
             <div className="flex items-center justify-center rounded-lg w-11 h-11 bg-blue-50">
               <img src={item.icon} alt={item.title} />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-gray-900">{item.title}</h3>
+            <h3 className="mt-4 text-base font-semibold text-secondary">{item.title}</h3>
             <p className="mt-1 text-sm text-tertiary">{item.description}</p>
-            <ul className="mt-3 mb-2 space-y-1 text-sm text-tertiary">
+            <ul className="mt-3 mb-2 text-sm text-tertiary">
               {item.bullets.map((b, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="mt-1 text-tertiary">•</span>
+                  <span className=" text-tertiary">•</span>
                   <span>{b}</span>
                 </li>
               ))}
