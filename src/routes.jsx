@@ -1,4 +1,4 @@
-import { Home } from './pages/home';
+
 import { createBrowserRouter } from 'react-router-dom';
 import { routePaths } from './constants/paths';
 
@@ -12,16 +12,17 @@ import ProviderProfilePage from './pages/ProviderProfilePage';
 import UserManagementPage from './pages/UserManagementPage';
 import LegalAndConsentManagementPage from './pages/LegalAndConsentManagementPage';
 import AccountSettings from './pages/accountSettings';
+import Home from './pages/home';
 
 export const routes = createBrowserRouter([
   {
     path: routePaths.Registration,
         element: <Registration />,
     children: [
-      // {
-      //   path: routePaths.Home,
-      //   element: <Home />,
-      // },
+      {
+        path: routePaths.Home,
+        element: <Home />,
+      },
         {
         path: routePaths.Registration,
         element: <Registration />,

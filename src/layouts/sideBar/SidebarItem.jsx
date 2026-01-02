@@ -1,28 +1,30 @@
-// SidebarItem.jsx
 import { NavLink, useLocation } from "react-router-dom";
 
-export default function SidebarItem({ icon, text, path, tab }) {
+export default function SidebarItem({ icon, text, path = "/", tab, onClick }) {
   const location = useLocation();
+
   const searchParams = new URLSearchParams(location.search);
   const currentTab = searchParams.get("tab");
 
-  // Build target URL
-  const to = tab ? `${path}?tab=${tab}` : path;
+  // ✅ target url
+  const to = tab ? `${path}?tab=${encodeURIComponent(tab)}` : path;
 
-
+  // ✅ active if same pathname + (tab matches if provided)
   const isActiveCustom =
-    location.pathname === path &&
-    (tab ? currentTab === tab : true);
+    location.pathname === path && (tab ? currentTab === tab : true);
 
   return (
     <NavLink
       to={to}
+      end={!tab} // ✅ if no tab, exact match better
+      onClick={onClick}
       className={() =>
-        `flex items-center gap-2 px-2 py-2 w-full rounded-md transition ${
+        [
+          "flex items-center gap-2 px-3 py-2 w-full rounded-md transition",
           isActiveCustom
             ? "bg-primary bg-opacity-10 font-medium"
-            : "hover:bg-primary hover:bg-opacity-10"
-        }`
+            : "hover:bg-primary hover:bg-opacity-10",
+        ].join(" ")
       }
     >
       <img src={icon} alt={text} className="w-5 h-5" />

@@ -1,7 +1,8 @@
+import Home from "../pages/home";
 import NotificationsPage from "../pages/NotificationsPage";
 
 export const routePaths = {
-  // Home: '/',
+  Home: '/welcome',
   Registration: '/',
   LoginPage: '/login',
   CreateNewPasswordPage: '/create-new-password',

@@ -23,6 +23,7 @@ import UserManagementPage from './pages/UserManagementPage';
 import NotificationsPage from './pages/NotificationsPage';
 import LegalAndConsentManagementPage from './pages/LegalAndConsentManagementPage';
 import AccountSettings from './pages/accountSettings';
+import Home from './pages/home';
 
 export const GlobalStyles = createGlobalStyle`
   body {
@@ -39,6 +40,7 @@ function App() {
    {/* <ThemeProvider theme={themeConfig}> */}
   <GlobalStyles />
   <Routes>
+        <Route path={routePaths.Home} element={<Home />} />
     <Route path={routePaths.Registration} element={<Registration />} />
     <Route path={routePaths.LoginPage} element={<LoginPage />} />
     <Route path={routePaths.ResetSuccessPage} element={<ResetSuccessPage />} />
