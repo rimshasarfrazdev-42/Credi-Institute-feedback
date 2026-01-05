@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from "react";
-import useClickOutside from "../../hooks/useClickOutside";
-import WelcomeBanner from "../DashBoard/WelcomeBanner";
-import { usersSeed } from "../../constants/userManagementData/userData";
-import { InviteUserModal } from "../Modals/UserManagement/InviteUsers";
-import { DeactivateModal } from "../Modals/UserManagement/DeactivateAccount";
-import { ResetPassword } from "../Modals/UserManagement/ResetPassword";
+import { useState, useRef, useEffect } from 'react';
+import useClickOutside from '../../hooks/useClickOutside';
+import WelcomeBanner from '../DashBoard/WelcomeBanner';
+import { usersSeed } from '../../constants/userManagementData/userData';
+import { InviteUserModal } from '../Modals/UserManagement/InviteUsers';
+import { DeactivateModal } from '../Modals/UserManagement/DeactivateAccount';
+import { ResetPassword } from '../Modals/UserManagement/ResetPassword';
 
 export default function InstitutionUserManagement() {
   const [users, setUsers] = useState(usersSeed);
@@ -17,15 +17,13 @@ export default function InstitutionUserManagement() {
   useClickOutside({ current: actionRefs.current[actionIndex] }, () => setActionIndex(null));
 
   useEffect(() => {
-    document.body.style.overflow = inviteOpen || deactivateUser || resetPassword ? "hidden" : "auto";
+    document.body.style.overflow = inviteOpen || deactivateUser || resetPassword ? 'hidden' : 'auto';
   }, [inviteOpen, deactivateUser, resetPassword]);
 
   const StatusPill = ({ status }) => (
     <span
       className={`px-3 py-1 rounded-full text-xs ${
-        status === "Active"
-          ? "bg-green-100 text-green-600 font-medium"
-          : "bg-[#3741511A]/10 text-subtext font-medium"
+        status === 'Active' ? 'bg-green-100 text-green-600 font-medium' : 'bg-[#3741511A]/10 text-subtext font-medium'
       }`}
     >
       {status}
@@ -45,7 +43,7 @@ export default function InstitutionUserManagement() {
         <h3 className="text-lg font-semibold">Institution Users</h3>
         <p className="mb-4 text-sm text-tertiary">5 users with portal access</p>
 
-        {/* ✅ MOBILE: Cards */}
+        {/*  MOBILE: Cards */}
         <div className="grid gap-3 sm:hidden">
           {users.map((u, i) => (
             <div key={i} className="p-4 bg-white border border-gray-200 shadow-sm rounded-xl">
@@ -60,11 +58,7 @@ export default function InstitutionUserManagement() {
 
                   {/* Actions menu */}
                   <div className="relative" ref={(el) => (actionRefs.current[i] = el)}>
-                    <button
-                      type="button"
-                      onClick={() => setActionIndex(actionIndex === i ? null : i)}
-                      className="p-1"
-                    >
+                    <button type="button" onClick={() => setActionIndex(actionIndex === i ? null : i)} className="p-1">
                       <img src="/Dashboard/movesVertical.svg" className="inline w-5 h-5" />
                     </button>
 
@@ -113,64 +107,89 @@ export default function InstitutionUserManagement() {
         </div>
 
         {/* ✅ TABLET + DESKTOP: Table (current UI preserved) */}
-        <div className="hidden overflow-hidden border sm:block rounded-xl">
-          <div className="w-full overflow-x-auto">
-            <table className="min-w-[780px] w-full text-sm text-left">
-              <thead className="border-b bg-tertiary/10">
-                <tr>
-                  <th className="p-3 font-semibold whitespace-nowrap">Name</th>
-                  <th className="p-3 font-semibold whitespace-nowrap">Email</th>
-                  <th className="p-3 font-semibold whitespace-nowrap">Role</th>
-                  <th className="p-3 font-semibold whitespace-nowrap">Status</th>
-                  <th className="p-3 font-semibold text-right whitespace-nowrap">Actions</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {users.map((u, i) => (
-                  <tr key={i} className="border-b">
-                    <td className="p-3 text-tertiary whitespace-nowrap">{u.name}</td>
-                    <td className="p-3 text-tertiary whitespace-nowrap">{u.email}</td>
-                    <td className="p-3 text-tertiary whitespace-nowrap">{u.role}</td>
-                    <td className="p-3 whitespace-nowrap">
-                      <StatusPill status={u.status} />
-                    </td>
-
-                    <td className="relative px-6 py-3 text-right whitespace-nowrap" ref={(el) => (actionRefs.current[i] = el)}>
-                      <button type="button" onClick={() => setActionIndex(actionIndex === i ? null : i)}>
-                        <img src="/Dashboard/movesVertical.svg" className="inline w-5 h-5" />
-                      </button>
-
-                      {actionIndex === i && (
-                        <div className="absolute z-20 text-sm text-left bg-white border rounded-lg shadow w-36 right-10 -top-9">
-                          <button
-                            type="button"
-                            className="w-full px-3 py-2 text-left text-red-600 hover:bg-gray-100"
-                            onClick={() => {
-                              setDeactivateUser(u);
-                              setActionIndex(null);
-                            }}
-                          >
-                            Deactivate
-                          </button>
-
-                          <button
-                            type="button"
-                            className="w-full px-3 py-2 text-left whitespace-nowrap hover:bg-gray-100"
-                            onClick={() => {
-                              setResetPassword(true);
-                              setActionIndex(null);
-                            }}
-                          >
-                            Reset Password
-                          </button>
-                        </div>
-                      )}
-                    </td>
+        <div className="hidden sm:block">
+          <div className="overflow-visible border rounded-xl">
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[780px] text-sm text-left">
+                <thead className="border-b bg-tertiary/10 text-secondary">
+                  <tr>
+                    <th className="p-3 font-semibold whitespace-nowrap">Name</th>
+                    <th className="p-3 font-semibold whitespace-nowrap">Email</th>
+                    <th className="p-3 font-semibold whitespace-nowrap">Role</th>
+                    <th className="p-3 font-semibold whitespace-nowrap">Status</th>
+                    <th className="p-3 font-semibold text-right whitespace-nowrap">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+
+                <tbody>
+                  {users.map((u, i) => (
+                    <tr key={u.id ?? `${u.email}-${i}`} className="border-b last:border-none">
+                      <td className="p-3 text-tertiary whitespace-nowrap">{u.name}</td>
+                      <td className="p-3 text-tertiary whitespace-nowrap">{u.email}</td>
+                      <td className="p-3 text-tertiary whitespace-nowrap">{u.role}</td>
+                      <td className="p-3 whitespace-nowrap">
+                        <StatusPill status={u.status} />
+                      </td>
+
+                      <td
+                        className="relative p-3 text-right whitespace-nowrap"
+                        ref={(el) => (actionRefs.current[i] = el)}
+                      >
+                        <button
+                          type="button"
+                          className="inline-flex items-center justify-center p-2 rounded hover:bg-slate-100"
+                          onClick={() => setActionIndex(actionIndex === i ? null : i)}
+                          aria-haspopup="menu"
+                          aria-expanded={actionIndex === i}
+                          aria-label="Open actions"
+                        >
+                          <img src="/Dashboard/movesVertical.svg" className="w-5 h-5" alt="Actions" />
+                        </button>
+
+                        {actionIndex === i && (
+                          <div
+                            role="menu"
+                            className="absolute right-0 z-50 mt-2 bg-white border rounded-md shadow-lg top-full w-44 border-slate-200"
+                          >
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className="block w-full px-4 py-2 text-sm text-left text-red-600 hover:bg-slate-100"
+                              onClick={() => {
+                                setDeactivateUser(u);
+                                setActionIndex(null);
+                              }}
+                            >
+                              Deactivate
+                            </button>
+
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className="block w-full px-4 py-2 text-sm text-left text-secondary hover:bg-slate-100"
+                              onClick={() => {
+                                setResetPassword(true);
+                                setActionIndex(null);
+                              }}
+                            >
+                              Reset Password
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+
+                  {!users?.length && (
+                    <tr>
+                      <td colSpan={5} className="p-6 text-center text-tertiary">
+                        No users found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -186,7 +205,8 @@ export default function InstitutionUserManagement() {
               <span className="font-bold">Admin:</span> Full access to all features including user management
             </li>
             <li>
-              <span className="font-bold">Credentialing Officer:</span> Can view, invite, and manage provider credentials
+              <span className="font-bold">Credentialing Officer:</span> Can view, invite, and manage provider
+              credentials
             </li>
             <li>
               <span className="font-bold">Recruiter:</span> Can search and invite providers, view credentials
@@ -206,9 +226,7 @@ export default function InstitutionUserManagement() {
           user={deactivateUser}
           onClose={() => setDeactivateUser(null)}
           onConfirm={() => {
-            setUsers((prev) =>
-              prev.map((u) => (u.email === deactivateUser.email ? { ...u, status: "Inactive" } : u))
-            );
+            setUsers((prev) => prev.map((u) => (u.email === deactivateUser.email ? { ...u, status: 'Inactive' } : u)));
             setDeactivateUser(null);
           }}
         />

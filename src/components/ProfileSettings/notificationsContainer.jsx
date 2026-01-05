@@ -29,7 +29,7 @@ function NotificationsContainer() {
 
   return (
     <div className="w-full">
-      <div className="grid w-full grid-cols-1 gap-6 p-6 bg-white border min-h-60 border-tertiary/15 rounded-b-xl lg:rounded-r-xl">
+      <div className="grid w-full grid-cols-1 gap-6 p-4 bg-white border lg:p-6 min-h-60 border-tertiary/15 rounded-b-xl lg:rounded-r-xl">
         {/* Top Section */}
         <div className="flex flex-col gap-1">
           <h2 className="text-[18px] font-semibold text-secondary flex items-center gap-2">
@@ -39,7 +39,7 @@ function NotificationsContainer() {
         </div>
 
         {/* Card wrapper like screenshot */}
-        <div className="w-full p-4 bg-white border border-gray-200 shadow-sm rounded-xl sm:p-6">
+        <div className="w-full bg-white border-gray-200 shadow-sm lg:p-4 lg:border rounded-xl ">
           <div className="grid gap-4">
             {/* In-App */}
             <div className="flex items-center justify-between gap-3 pb-5 border-b border-gray-100">

@@ -7,6 +7,7 @@ import DeleteAccountContainer from "../components/ProfileSettings/deleteAccountC
 import AccountSecuritySection from "../components/ProfileSettings/accountSecuritySection";
 import WelcomeBanner from "../components/DashBoard/WelcomeBanner";
 import NotificationsContainer from "../components/ProfileSettings/notificationsContainer";
+import DelegatedAccessContainer from "../components/ProfileSettings/delegatedAccessContainer";
 
 export default function AccountSettings() {
   const tabsContainerRef = useRef(null);
@@ -28,6 +29,7 @@ export default function AccountSettings() {
     { id: "profile", label: "Profile", icon: "/profile.svg", alt: "Profile" },
     { id: "security", label: "Security", icon: "/lock.svg", alt: "Security" },
     { id: "notifications", label: "Notifications", icon: "/bell-icon.svg", alt: "Notifications" },
+     { id: "delegated", label: "Delegated Access", icon: "/delegate.svg", alt: "Delegated Access" },
     { id: "deactivate", label: "Deactivate Account", icon: "/trash.svg", alt: "Deactivate Account" },
   ];
 
@@ -138,6 +140,7 @@ export default function AccountSettings() {
             )}
             {activeTab === "security" && <AccountSecuritySection />}
             {activeTab === "notifications" && <NotificationsContainer />}
+              {activeTab === "delegated" && <DelegatedAccessContainer />}
             {activeTab === "deactivate" && <DeleteAccountContainer />}
           </div>
         </div>

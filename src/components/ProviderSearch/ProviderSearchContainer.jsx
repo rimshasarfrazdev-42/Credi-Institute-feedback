@@ -26,18 +26,31 @@ const ProviderSearchContainer = ({ activeSharesContent, incomingRequestsContent 
   const handleChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
   };
-  const handleSearch = () => {
-    const filtered = providerData.filter((p) => {
-      return (
-        p.name.toLowerCase().includes(filters.firstName.toLowerCase()) &&
-        p.name.toLowerCase().includes(filters.lastName.toLowerCase()) &&
-        (filters.last4 === '' || String(p.score).includes(filters.last4)) &&
-        (filters.state === '' || filters.state === 'CA')
-      );
-    });
-    setResults(filtered);
-    setSearched(true);
-  };
+const handleSearch = () => {
+  const first = filters.firstName.trim().toLowerCase();
+  const last = filters.lastName.trim().toLowerCase();
+  const st = filters.state.trim().toLowerCase();
+  const last4 = filters.last4.trim();
+
+  const filtered = providerData.filter((p) => {
+    const fullName = (p.name || "").toLowerCase();
+    const providerState = (p.state || "").toLowerCase();
+
+    const matchFirst = !first || fullName.includes(first);
+    const matchLast = !last || fullName.includes(last);
+
+    // if last4 is supposed to match something else, change p.score to correct field
+    const matchLast4 = !last4 || String(p.score ?? "").includes(last4);
+
+    const matchState = !st || providerState === st;
+
+    return matchFirst && matchLast && matchLast4 && matchState;
+  });
+
+  setResults(filtered);
+  setSearched(true);
+};
+
   const handleClear = () => {
     setFilters({ firstName: '', lastName: '', last4: '', state: '' });
     setResults([]);
@@ -73,7 +86,7 @@ const ProviderSearchContainer = ({ activeSharesContent, incomingRequestsContent 
         buttonText="Invite Provider"
         openModal={() => setIsInviteModalOpen(true)}
       />
-      <div className="w-full h-full mt-4">
+      <div className="w-full t-4 h">
         <div className="flex items-center p-1 py-2 border w-fit bg-tertiary/5 rounded-t-xl border-tertiary/10">
           <button
             onClick={() => setActiveTab('active')}

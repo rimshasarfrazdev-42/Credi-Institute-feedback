@@ -1,8 +1,8 @@
 import { data } from '../../constants/providerProfile/recentVerifications';
 export default function RecentVerifications() {
   return (
-    <div className="w-full bg-white rounded-xl p-5 shadow-sm border mt-4">
-      <h2 className="text-lg text-secondary font-semibold mb-4">Recent Verifications</h2>
+    <div className="w-full p-4 mt-4 bg-white border shadow-sm rounded-xl lg:p-6">
+      <h2 className="mb-4 text-lg font-semibold text-secondary">Recent Verifications</h2>
       <div className="space-y-3">
         {data.map((item, index) => (
           <div key={index} className="flex items-center justify-between bg-[#92949F14]/10 p-4 rounded-lg w-full">

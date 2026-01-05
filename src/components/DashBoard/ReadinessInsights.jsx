@@ -1,8 +1,8 @@
 export default function ReadinessInsights() {
   return (
-    <div className="flex flex-col w-full h-full p-6 mt-4 bg-white border shadow-sm rounded-xl hover:shadow-md border-tertiary/10">
-      <h2 className="text-xl font-semibold text-subtext">Readiness Insights</h2>
-      <p className="text-sm text-tertiary mt-1">Provider credential completeness and verification status</p>
+    <div className="flex flex-col w-full h-full p-4 mt-4 bg-white border shadow-sm lg:p-6 Readiness Insights rounded-xl hover:shadow-md border-tertiary/10">
+      <h2 className="text-xl font-semibold text-secondary">Readiness Insights</h2>
+      <p className="mt-1 text-sm text-tertiary">Provider credential completeness and verification status</p>
       <div className="mt-6 space-y-5">
         <div>
           <div className="flex items-center justify-between mb-2">
@@ -11,7 +11,7 @@ export default function ReadinessInsights() {
               <span className="text-[14px] text-subtext">Verified & Ready</span>
             </div>
             <span className="text-[14px] text-subtext">
-              142 providers <span className="text-tertiary ml-2">(76%)</span>
+              142 providers <span className="ml-2 text-tertiary">(76%)</span>
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-tertiary/15">
@@ -25,7 +25,7 @@ export default function ReadinessInsights() {
               <span className="text-[14px] text-subtext">Pending Verification</span>
             </div>
             <span className="text-[14px] text-subtext">
-              32 providers <span className="text-tertiary ml-2">(17%)</span>
+              32 providers <span className="ml-2 text-tertiary">(17%)</span>
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-tertiary/15">
@@ -39,7 +39,7 @@ export default function ReadinessInsights() {
               <span className="text-[14px] text-subtext ">Expired or Missing</span>
             </div>
             <span className="text-[14px] text-subtext ">
-              12 providers <span className="text-tertiary ml-2">(7%)</span>
+              12 providers <span className="ml-2 text-tertiary">(7%)</span>
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-tertiary/15">

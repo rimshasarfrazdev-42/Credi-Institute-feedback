@@ -3,9 +3,12 @@ import RecentVerifications from './RecentVerifications';
 const Overview = () => {
   return (
     <>
-      <h1 className="pt-4 font-semibold text-lg text-secondary">Readiness Summary</h1>
+    <div className='p-2'>
+       <h1 className="mt-4 mb-4 text-base font-semibold md:text-xl">Readiness Summary</h1>
       <ReadinessSummaryGrid />
       <RecentVerifications />
+    </div>
+     
     </>
   );
 };

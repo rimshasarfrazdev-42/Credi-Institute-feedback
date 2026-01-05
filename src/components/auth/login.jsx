@@ -17,7 +17,7 @@ const Login = () => {
 
   const [showTerms, setShowTerms] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
-
+ 
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -102,7 +102,7 @@ const Login = () => {
                     <span className="text-sm select-none text-secondary">Remember me</span>
                   </label>
 
-                  <Link to={routePaths.ResetPassword} className="text-primary text-[14px] sm:text-[16px]">
+                  <Link to={routePaths.ResetPasswordPage} className="text-primary text-[14px] sm:text-[16px]">
                     Forgot Password?
                   </Link>
                 </div>
@@ -135,7 +135,7 @@ const Login = () => {
 
               <p className="mt-3 text-[14px] sm:text-[16px] text-center">
                 Don't have an account?{" "}
-                <Link to={routePaths.register} className="font-medium text-primary">
+                <Link to={routePaths.Registration} className="font-medium text-primary">
                   Sign Up
                 </Link>
               </p>
@@ -146,18 +146,17 @@ const Login = () => {
         </div>
       </div>
 
-      {/* ✅ Render modals ONLY when needed */}
+      {/*  Render modals ONLY when needed */}
       {showTerms && (
-        <TermsAndConditionsModal
-          open={showTerms}
-          onClose={() => setShowTerms(false)}
-        />
+   <TermsAndConditionsModal
+  closeModal={() => setShowTerms(false)}
+/>
+
       )}
 
       {showPrivacy && (
         <PrivacyPolicyModal
-          open={showPrivacy}
-          onClose={() => setShowPrivacy(false)}
+          closeModal={() => setShowPrivacy(false)}
         />
       )}
     </>

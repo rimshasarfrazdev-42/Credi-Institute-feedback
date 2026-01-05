@@ -16,9 +16,9 @@ export const Dashboard = () => {
           <ActivitiesCard />
         </div>
         <QuickActions />
-        <div className="flex items-center justify-center gap-2 border-t mt-4 px-6 pt-5">
+        <div className="flex items-center justify-center gap-2 px-6 pt-5 mt-4 border-t">
           <img src="/Dashboard/colourCode.svg" alt="Armour Icon" />
-          <p className="text-[12px] text-tertiary">
+          <p className="text-[12px] lg:text-[14px] text-tertiary whitespace-nowrap">
             All displayed data is institution-specific and PHI-free. HIPAA & SOC 2 compliant.
           </p>
         </div>

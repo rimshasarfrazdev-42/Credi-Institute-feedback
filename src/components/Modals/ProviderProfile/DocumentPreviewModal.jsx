@@ -4,18 +4,18 @@ export default function DocumentPreviewModal({ open, onClose, document }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div onClick={onClose} className="absolute inset-0 bg-secondary/80 "></div>
-      <div className="relative bg-white w-full max-w-lg md:max-w-xl rounded-2xl shadow-xl p-4 md:p-5 z-50 animate-fadeIn">
-        <h2 className="text-lg md:text-xl font-semibold">Document Preview</h2>
-        <p className="text-sm text-tertiary mb-3">View the selected document</p>
-        <div className="w-full h-56 border border-dashed rounded-xl bg-gray-50 relative flex flex-col items-center justify-center">
-          <FileText size={34} className="text-tertiary mb-2" />
+      <div className="relative z-50 w-full max-w-lg p-4 bg-white shadow-xl md:max-w-xl rounded-2xl md:p-5 animate-fadeIn">
+        <h2 className="text-lg font-semibold md:text-xl">Document Preview</h2>
+        <p className="mb-3 text-sm text-tertiary">View the selected document</p>
+        <div className="relative flex flex-col items-center justify-center w-full h-56 border border-dashed rounded-xl bg-gray-50">
+          <FileText size={34} className="mb-2 text-tertiary" />
           <p className="text-tertiary">Document Preview</p>
-          <p className="text-sm text-secondary mt-1">{document.type}.pdf</p>
+          <p className="mt-1 text-sm text-secondary">{document.type}.pdf</p>
           <span className="absolute text-3xl md:text-4xl text-gray-400/40 rotate-[-25deg] select-none">
             Accessed via CrediSync
           </span>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl text-sm">
+        <div className="grid grid-cols-2 gap-4 p-4 mt-5 text-sm bg-gray-50 rounded-xl">
           <div>
             <p className="text-tertiary">Issuer</p>
             <p className="font-medium">{document.issuer}</p>
@@ -40,20 +40,17 @@ export default function DocumentPreviewModal({ open, onClose, document }) {
             <p className="font-medium">{document.lastVerified}</p>
           </div>
         </div>
-        <div className="mt-6 flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 mt-6">
           <button
             onClick={onClose}
-            className="w-full py-2 rounded-lg border border-subtext hover:bg-gray-100 transition"
+            className="w-full py-2 transition border rounded-lg border-subtext hover:bg-gray-100"
           >
             Close
           </button>
-          <button className="w-full py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition">
+          <button className="w-full py-2 text-white transition rounded-lg bg-primary hover:bg-primary/90">
             Download
           </button>
         </div>
-        <button onClick={onClose} className="absolute top-4 right-4">
-          <X size={20} className="text-gray-500" />
-        </button>
       </div>
     </div>
   );

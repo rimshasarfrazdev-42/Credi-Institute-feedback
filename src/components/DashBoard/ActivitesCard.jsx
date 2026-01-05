@@ -7,8 +7,8 @@ export const ActivitiesCard = () => {
     navigate('/notifications');
   };
   return (
-    <div className="flex flex-col w-full h-full p-6 mt-4 bg-white border shadow-sm rounded-xl hover:shadow-md border-tertiary/10">
-      <h2 className="text-xl font-semibold text-black">Recent Activities</h2>
+    <div className="flex flex-col w-full h-full p-4 mt-4 bg-white border shadow-sm lg:p-6 rounded-xl hover:shadow-md border-tertiary/10">
+      <h2 className="text-xl font-semibold text-secondary">Recent Activities</h2>
       <p className="mb-3 text-sm text-tertiary">Latest credentialing events and updates</p>
       <div className="flex-grow space-y-2">
         {activitiesData.map((item) => (
