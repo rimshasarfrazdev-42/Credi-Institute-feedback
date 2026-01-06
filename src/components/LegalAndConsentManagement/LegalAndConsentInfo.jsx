@@ -8,7 +8,7 @@ export default function LegalAndConsentInfo({ closeModal }) {
   const openModal = (type) => setActiveModal(type);
   const closeActiveModal = () => setActiveModal(null);
   return (
-    <div className="w-full p-4 bg-white">
+    <div className="w-full bg-white lg:p-2">
       <h2 className="text-lg font-semibold text-secondary">Consent & Legal Information</h2>
       <p className="mt-1 text-sm text-tertiary">
         Review and accept our legal documents to continue using the CrediSync Provider Portal.

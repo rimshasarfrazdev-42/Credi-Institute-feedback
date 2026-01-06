@@ -21,7 +21,6 @@ export default function AccountSettings() {
       behavior: "smooth",
     });
   };
-
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -53,13 +52,13 @@ export default function AccountSettings() {
     if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }, [activeTab]);
 
-  const user = {
+  const [user, setUser] = useState({
     OrganizationName: "St. Mary's Medical Center",
     ContactPersonName: "Admin User",
     email: "you@hospital.org",
     phone: "(555) 201-1488",
     address: "1200 Lakeshore Dr, Suite 200",
-  };
+  });
 
   const handleTabClick = (tabId) => {
     setActiveTab(tabId);
@@ -131,12 +130,16 @@ export default function AccountSettings() {
           {/* Tab content */}
           <div>
             {activeTab === "profile" && (
-              <UserProfileForm
-                user={user}
-                onSave={(updated) => {
-                  console.log("Save profile", updated);
-                }}
-              />
+          
+
+<UserProfileForm
+  user={user}
+  onSave={(updated) => {
+    setUser(updated);          // ✅ update UI instantly
+    // await api.updateProfile(updated); // ✅ call API (optional)
+  }}
+/>
+
             )}
             {activeTab === "security" && <AccountSecuritySection />}
             {activeTab === "notifications" && <NotificationsContainer />}

@@ -7,43 +7,45 @@ export default function SearchForm({ filters, handleChange, handleSearch, handle
   { label: 'New York', value: 'NY' },
 ];
   return (
-    <div className="bg-white py-3">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="py-3 bg-white">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <label className="text-md font-medium text-subtext">First Name</label>
+          <label className="font-medium text-md text-subtext">First Name</label>
           <input
             type="text"
             name="firstName"
             value={filters.firstName}
             onChange={handleChange}
             placeholder="Enter First Name"
-            className="mt-1 w-full border rounded-lg px-3 py-2 text-sm"
+            className="w-full px-3 py-2 mt-1 text-sm border rounded-lg"
           />
         </div>
         <div>
-          <label className="text-md font-medium text-subtext">Last Name</label>
+          <label className="font-medium text-md text-subtext">Last Name</label>
           <input
             type="text"
             name="lastName"
             value={filters.lastName}
             onChange={handleChange}
             placeholder="Enter Last Name"
-            className="mt-1 w-full border rounded-lg px-3 py-2 text-sm"
+            className="w-full px-3 py-2 mt-1 text-sm border rounded-lg"
           />
         </div>
         <div>
-          <label className="text-md font-medium text-subtext">Last 4 digits (NPI or Phone)</label>
+          <label className="font-medium text-md text-subtext">Last 4 digits (NPI or Phone)</label>
           <input
-            type="text"
-            name="last4"
-            value={filters.last4}
-            onChange={handleChange}
-            placeholder="1234"
-            className="mt-1 w-full border rounded-lg px-3 py-2 text-sm"
+           name="last4"
+  value={filters.last4}
+  onChange={handleChange}
+  inputMode="numeric"
+  pattern="\d*"
+  maxLength={4}
+  placeholder="Last 4 digits"
+            className="w-full px-3 py-2 mt-1 text-sm border rounded-lg"
           />
         </div>
        <div>
-          <label className="text-md font-medium text-subtext">State</label>
+          <label className="font-medium text-md text-subtext">State</label>
           <CustomDropdown
             value={filters.state}
             placeholder="Select State"
@@ -56,11 +58,11 @@ export default function SearchForm({ filters, handleChange, handleSearch, handle
           />
         </div>
       </div>
-      <div className="flex justify-start mt-4 gap-3">
-        <button onClick={handleClear} className="px-6 py-2 rounded border-black border text-tertiary bg-white">
+      <div className="flex justify-start gap-3 mt-4">
+        <button onClick={handleClear} className="px-6 py-2 bg-white border rounded-lg border-secondary/50 text-tertiary">
           Clear
         </button>
-        <button onClick={handleSearch} className="px-6 py-2 rounded bg-primary text-white">
+        <button onClick={handleSearch} className="px-6 py-2 text-white rounded-lg bg-primary">
           Search
         </button>
       </div>

@@ -1,8 +1,9 @@
-import { ICON_CONFIG, formatTimeAgo } from "./notificationUtils";
+import { Check } from 'lucide-react';
+import { ICON_CONFIG, formatTimeAgo } from './notificationUtils';
 
 export default function NotificationItem({ notification, selected, onToggle, onClick }) {
-  const { Icon, className } = ICON_CONFIG[notification.type] || ICON_CONFIG.info;
-  const isRead = notification.status === "read";
+ const { Icon, className } = ICON_CONFIG[notification.type] || ICON_CONFIG.info;
+  const isRead = notification.status === 'read';
   const isNew = notification.isNew ?? !isRead; // ✅ shows New if unread by default
 
   const toggleSelection = () => {
@@ -26,13 +27,13 @@ export default function NotificationItem({ notification, selected, onToggle, onC
 
   const handleKeyDown = (e) => {
     // Space / Enter toggles selection
-    if (e.key === " " || e.key === "Enter") {
+    if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       toggleSelection();
     }
 
     // Optional: Ctrl/Cmd + Enter opens
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       onClick?.();
     }
   };
@@ -40,21 +41,23 @@ export default function NotificationItem({ notification, selected, onToggle, onC
   return (
     <div className="flex items-start gap-3">
       {/* Checkbox */}
-      <button
-        type="button"
-        onClick={handleToggleButton}
-        className="mt-2"
-        aria-label={selected ? "Unselect notification" : "Select notification"}
-        aria-pressed={selected}
-      >
-        <span
-          className={`inline-flex h-4 w-4 items-center justify-center rounded border transition-colors ${
-            selected ? "bg-primary border-primary" : "border-slate-300 bg-white"
-          }`}
-        >
-          {selected ? <span className="block w-2 h-2 bg-white rounded-sm" /> : null}
-        </span>
-      </button>
+<button
+  type="button"
+  onClick={handleToggleButton}
+  className="mt-2"
+  aria-label={selected ? "Unselect notification" : "Select notification"}
+  aria-pressed={selected}
+>
+  <span
+    className={`inline-flex h-4 w-4 items-center justify-center rounded border transition-colors ${
+      selected
+        ? "border-primary bg-primary"
+        : "border-slate-300 bg-white"
+    }`}
+  >
+    {selected && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+  </span>
+</button>
 
       {/* Whole card clickable = toggles selection */}
       <div
@@ -63,13 +66,13 @@ export default function NotificationItem({ notification, selected, onToggle, onC
         onClick={handleCardClick}
         onKeyDown={handleKeyDown}
         className={`w-full cursor-pointer rounded-xl border bg-white px-4 py-4 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary/40 ${
-          notification.isHighlighted && !isRead ? "border-l-4 border-l-primary" : ""
+          notification.isHighlighted && !isRead ? 'border-l-4 border-l-primary' : ''
         }`}
       >
         <div className="flex gap-3">
-          <div className={`h-8 w-8 flex items-center justify-center rounded-full ${className}`}>
-            <Icon className="w-4 h-4" />
-          </div>
+         <div className="flex items-center justify-center rounded-full">
+  <Icon className={`w-6 h-6 ${className}`} />
+</div>
 
           <div className="flex-1">
             {/* Title row */}
@@ -79,9 +82,7 @@ export default function NotificationItem({ notification, selected, onToggle, onC
 
                 {/* NEW TAG (per figma) */}
                 {isNew ? (
-                  <span className="px-4 py-0.5 text-[12px] font-semibold text-white bg-primary rounded-md">
-                    New
-                  </span>
+                  <span className="px-4 py-0.5 text-[12px] font-semibold text-white bg-primary rounded-md">New</span>
                 ) : null}
               </div>
 
@@ -91,9 +92,7 @@ export default function NotificationItem({ notification, selected, onToggle, onC
 
             <p className="mt-1 text-sm text-slate-600">{notification.message}</p>
 
-            <span className="block mt-2 text-xs text-slate-400">
-              {formatTimeAgo(notification.createdAt)}
-            </span>
+            <span className="block mt-2 text-xs text-slate-400">{formatTimeAgo(notification.createdAt)}</span>
           </div>
         </div>
       </div>

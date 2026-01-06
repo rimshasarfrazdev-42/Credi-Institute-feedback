@@ -1,3 +1,5 @@
+import NoDataComponent from "../shared/noDataComponent";
+
 export default function Affiliations({ data = [] }) {
   return (
     <div className="mt-4 bg-white sm:p-2">
@@ -71,7 +73,7 @@ export default function Affiliations({ data = [] }) {
               {!data.length && (
                 <tr>
                   <td colSpan={4} className="p-4 text-center text-tertiary">
-                    No affiliations found.
+                  <NoDataComponent/>
                   </td>
                 </tr>
               )}

@@ -1,3 +1,5 @@
+import NoDataComponent from "../shared/noDataComponent";
+
 export default function LicensesBoardCertifications({ data = [] }) {
   return (
     <div className="mt-4 bg-white sm:p-2">
@@ -41,7 +43,7 @@ export default function LicensesBoardCertifications({ data = [] }) {
 
         {!data.length && (
           <div className="p-4 text-center border rounded-xl text-tertiary">
-            No licenses or certifications found.
+         <NoDataComponent/>
           </div>
         )}
       </div>
@@ -78,7 +80,7 @@ export default function LicensesBoardCertifications({ data = [] }) {
               {!data.length && (
                 <tr>
                   <td colSpan={5} className="p-4 text-center text-tertiary">
-                    No licenses or certifications found.
+                  <NoDataComponent/>
                   </td>
                 </tr>
               )}

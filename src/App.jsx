@@ -24,6 +24,7 @@ import NotificationsPage from './pages/NotificationsPage';
 import LegalAndConsentManagementPage from './pages/LegalAndConsentManagementPage';
 import AccountSettings from './pages/accountSettings';
 import Home from './pages/home';
+import NotFound from './pages/NotFound';
 
 export const GlobalStyles = createGlobalStyle`
   body {
@@ -55,6 +56,7 @@ function App() {
     <Route path={routePaths.NotificationsPage} element={<NotificationsPage />} />
     <Route path={routePaths.LegalAndConsentManagementPage} element={<LegalAndConsentManagementPage />} />
     <Route path={routePaths.AccountSettings} element={<AccountSettings />} />
+      <Route path="*" element={<NotFound />} />
   </Routes>
 {/* </ThemeProvider> */}
 
